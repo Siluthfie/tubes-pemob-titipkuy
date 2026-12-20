@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dashboard_page.dart';
+import 'package:provider/provider.dart';
+import 'package:tubes_titipkuy/pages/dashboard_page.dart';
+import 'package:tubes_titipkuy/providers/user_provider.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -18,26 +20,37 @@ class LoginPage extends StatelessWidget {
                 fontSize: 64,
                 fontWeight: FontWeight.bold,
                 color: Colors.amber,
-                fontFamily: 'Cursive', 
+                fontFamily: 'Cursive',
               ),
             ),
             const SizedBox(height: 60),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 15,
+                ),
                 side: const BorderSide(color: Colors.amber, width: 2),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
               ),
-              onPressed: () {
+              onPressed: () async {
+                await context.read<UserProvider>().loginLokal();
+                if (!context.mounted) return;
                 // Berpindah dari layar Login ke Dashboard
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const DashboardPage()),
+                  MaterialPageRoute(
+                    builder: (context) => const DashboardPage(),
+                  ),
                 );
               },
-              icon: const Icon(Icons.g_mobiledata, size: 36, color: Colors.blue),
+              icon: const Icon(
+                Icons.g_mobiledata,
+                size: 36,
+                color: Colors.blue,
+              ),
               label: const Text(
                 'Login',
                 style: TextStyle(

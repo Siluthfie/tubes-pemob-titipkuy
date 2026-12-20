@@ -62,6 +62,12 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   @override
+  void dispose() {
+    _namaController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final userProvider = context.watch<UserProvider>();
     final cartProvider = context.watch<CartProvider>();
@@ -342,7 +348,9 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           const SizedBox(height: 20),
           OutlinedButton(
-            onPressed: () {
+            onPressed: () async {
+              await context.read<UserProvider>().logout();
+              if (!mounted) return;
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (_) => const LoginPage()),
